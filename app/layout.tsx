@@ -19,7 +19,7 @@ const jost = Jost({
 export const metadata: Metadata = {
   title: "Restoran Šarm — Vodice | Plava plaža, uz more, cijele godine",
   description:
-    "Restoran Šarm na Plavoj plaži u Vodicama — svježa riba, domaća pasta, mesni specijaliteti i pogled na zalazak sunca, uz more, otvoreno svaki dan cijele godine. Proslave, rezervacije, doručak do večere.",
+    "Restoran Šarm na Plavoj plaži u Vodicama (Blata, 22211 Vodice) — riba i plodovi mora, meso s gradela, burgeri i pizza iz peći, natkrivena terasa uz more. Otvoreno svaki dan 08:00–24:00, cijele godine. Rezervacije: +385 91 455 0189.",
 };
 
 export default function RootLayout({

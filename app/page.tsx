@@ -4,56 +4,64 @@ import { Sunburst } from "@/components/ornaments/sunburst";
 import { ChevronDivider } from "@/components/ornaments/chevron-divider";
 import { CornerFan } from "@/components/ornaments/corner-fan";
 
+/**
+ * `images.unoptimized` in next.config bypasses the image loader and with it the
+ * automatic basePath prefix, so a bare "/img/…" src would 404 on GitHub Pages.
+ * Mirror the basePath here (same pattern as bava-dining-v3/components/photo.tsx).
+ */
+const BASE = process.env.NODE_ENV === "production" ? "/restoran-sarm-v5" : "";
+
+/** Every photograph on this page is the venue's own (Google Business Profile,
+ *  "prenio vlasnik") — no stock, no AI. */
 const IMG = {
-  hero: "https://images.unsplash.com/photo-1544148103-0773bf10d330",
-  sunsetSea: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0",
-  terraceDusk: "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
-  freshFish: "https://images.unsplash.com/photo-1600891964092-4316c288032e",
-  grilledFish: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
-  seafoodPlatter: "https://images.unsplash.com/photo-1559339352-11d035aa65de",
-  pasta: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2",
-  grilledMeat: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c",
-  dessert: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d",
-  wineToast: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd",
-  goldenCocktail: "https://images.unsplash.com/photo-1544025162-d76694265947",
-  beachSunset: "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b",
+  terasa: "/img/sarm-terasa-plaza.webp",
+  lignje: "/img/sarm-lignje.webp",
+  lepinjePlata: "/img/sarm-lepinje-plata.webp",
+  pizzaRikula: "/img/sarm-pizza-rikula.webp",
+  dagnje: "/img/sarm-dagnje.webp",
+  peka: "/img/sarm-peka.webp",
+  mesoPlata: "/img/sarm-meso-plata.webp",
+  pizzaBurrata: "/img/sarm-pizza-burrata.webp",
 };
 
-function img(url: string, w: number, q = 80) {
-  return `${url}?auto=format&fit=crop&w=${w}&q=${q}`;
+function img(path: string) {
+  return `${BASE}${path}`;
 }
 
 const MENU_LEFT = {
   title: "S mora",
   items: [
     { name: "Svježa riba dana", note: "po lovini, na žaru ili gradelama" },
-    { name: "Plodovi mora", note: "školjke, lignje, hobotnica" },
-    { name: "Riblje predjelo", note: "hladne i tople varijante" },
-    { name: "Rižoto od plodova mora", note: "domaći, svaki dan svjež" },
+    { name: "Pržene lignje", note: "s pomfritom, umacima i salatom" },
+    { name: "Dagnje", note: "na buzaru, s limunom i peršinom" },
+    { name: "Rižoto od plodova mora", note: "i crni rižoto sa sipinim crnilom" },
   ],
 };
 
 const MENU_RIGHT = {
   title: "S roštilja",
   items: [
-    { name: "Mesni specijaliteti", note: "s domaćeg roštilja" },
-    { name: "Domaća tjestenina", note: "ručno rađena, dnevna ponuda" },
-    { name: "Burgeri", note: "za opušteniji objed uz more" },
-    { name: "Pizze iz krušne peći", note: "cijeli dan, svaki dan" },
+    { name: "Mješano meso s gradela", note: "ćevapi, pljeskavica, kobasica, uz lepinju" },
+    { name: "Plate za dijeljenje", note: "meso, prilozi i umaci na drvenoj dasci" },
+    { name: "Burgeri", note: "burger s kajmakom, pomfrit i salata" },
+    { name: "Pizza iz peći", note: "rikula i cherry, pršut i burrata" },
   ],
 };
 
 const CELEBRATIONS = [
-  { label: "Rođendani", desc: "obljetnice i proslave za obitelj i prijatelje" },
-  { label: "Krštenja i pričesti", desc: "svečani ručkovi i domjenci" },
-  { label: "Mala vjenčanja", desc: "fleksibilan meni, profesionalna usluga" },
-  { label: "Doček Nove godine", desc: "glazbeni program uz more" },
+  { label: "Obiteljske proslave", desc: "veći stolovi na terasi uz more" },
+  { label: "Domjenci", desc: "dogovor menija prema prilici" },
+  { label: "Grupe i društva", desc: "plate za dijeljenje i velike porcije" },
+  { label: "I izvan sezone", desc: "otvoreno svaki dan u godini" },
 ];
 
 const GALLERY = [
-  { src: IMG.seafoodPlatter, alt: "Plodovi mora na tanjuru" },
-  { src: IMG.terraceDusk, alt: "Terasa restorana Šarm u sumrak, uz more" },
-  { src: IMG.grilledMeat, alt: "Mesni specijalitet s roštilja" },
+  { src: IMG.peka, alt: "Pečeno meso s krumpirom i povrćem u protvanima" },
+  {
+    src: IMG.terasa,
+    alt: "Natkrivena terasa Restorana Šarm uz Plavu plažu — stolovi, more i suncobrani",
+  },
+  { src: IMG.mesoPlata, alt: "Pečeni janjeći but s krumpirom i rikulom na drvenoj dasci" },
 ];
 
 export default function Home() {
@@ -67,7 +75,7 @@ export default function Home() {
         <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
           <img
             id="heroImg"
-            src={img(IMG.hero, 1800)}
+            src={img(IMG.terasa)}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -121,8 +129,8 @@ export default function Home() {
               className="mt-5 max-w-lg text-balance text-base sm:text-lg"
               style={{ color: "var(--muted-foreground)" }}
             >
-              Restoran na Plavoj plaži u Vodicama — svježa riba, domaći specijaliteti
-              i pogled na zalazak sunca, korak od mora, svaki dan u godini.
+              Restoran na Plavoj plaži u Vodicama — riba i plodovi mora, jela sa
+              žara i pizza iz peći, korak od mora, svaki dan u godini.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -180,10 +188,10 @@ export default function Home() {
                   Jedini restoran uz samu obalu koji radi i zimi
                 </h2>
                 <p className="mt-5 text-base leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
-                  Dok se Vodice zimi utišaju, terasa Šarma ostaje otvorena, grijana
-                  i okrenuta moru — mjesto gdje se dnevna kava, ručak ili večera
-                  jednako lako pretvore u dulje zadržavanje uz pogled na zalazak
-                  sunca nad Jadranom.
+                  Dok se Vodice zimi utišaju, natkrivena terasa Šarma ostaje
+                  otvorena i okrenuta moru — mjesto gdje se dnevna kava, ručak ili
+                  večera jednako lako pretvore u dulje zadržavanje uz pogled na
+                  zalazak sunca nad Jadranom.
                 </p>
               </div>
 
@@ -200,8 +208,8 @@ export default function Home() {
                   Šarm dalmatinske obale, na svakom stolu
                 </h2>
                 <p className="mt-5 text-base leading-relaxed" style={{ color: "var(--muted-foreground)" }}>
-                  Doručak s pogledom na more, ručak uz svježu ribu, večer uz
-                  domaći roštilj i tjesteninu — birani lokalni sastojci i topla
+                  Jutarnja kava s pogledom na more, ručak uz pržene lignje, večer
+                  uz meso s gradela ili pizzu iz peći — velikodušni tanjuri i topla
                   usluga u prostoru koji spaja opušten dalmatinski ugođaj s
                   bogatom gastronomskom ponudom.
                 </p>
@@ -218,9 +226,9 @@ export default function Home() {
 
             <div className="reveal mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-sm sm:grid-cols-3" style={{ background: "var(--surface-line)" }}>
               {[
-                { label: "Doručak", time: "08:00 – 11:30" },
-                { label: "Ručak", time: "11:30 – 17:00" },
-                { label: "Večera", time: "17:00 – 24:00" },
+                { label: "Radno vrijeme", time: "08:00 – 24:00" },
+                { label: "Otvoreno", time: "Svaki dan" },
+                { label: "Adresa", time: "Blata, Vodice" },
               ].map((slot) => (
                 <div
                   key={slot.label}
@@ -253,9 +261,9 @@ export default function Home() {
                 Od jutra do kasne večeri
               </h2>
               <p className="mt-4 max-w-xl text-base" style={{ color: "var(--muted-foreground)" }}>
-                Doručak, predjela, juhe, salate, tjestenina i rižoto, riba i meso
-                s gradela, burgeri, pizze iz krušne peći i deserti — velike
-                porcije, pristupačne cijene.
+                Predjela, salate, tjestenina i rižoto, riba i plodovi mora, meso
+                s gradela, burgeri, pizza iz peći i deserti — velikodušni tanjuri,
+                poštena cijena.
               </p>
             </div>
 
@@ -303,15 +311,20 @@ export default function Home() {
             </div>
 
             <div className="reveal mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[IMG.freshFish, IMG.grilledFish, IMG.pasta, IMG.dessert].map((src) => (
+              {[
+                { src: IMG.lignje, alt: "Pržene lignje s pomfritom i salatom" },
+                { src: IMG.lepinjePlata, alt: "Plata mješanog mesa s lepinjama i pečenim krumpirom" },
+                { src: IMG.pizzaRikula, alt: "Pizza s rikulom, cherry rajčicama i maslinama" },
+                { src: IMG.dagnje, alt: "Dagnje u zdjeli s limunom i peršinom" },
+              ].map((it) => (
                 <div
-                  key={src}
+                  key={it.src}
                   className="aspect-square overflow-hidden border"
                   style={{ borderColor: "var(--surface-line)" }}
                 >
                   <img
-                    src={img(src, 500)}
-                    alt=""
+                    src={img(it.src)}
+                    alt={it.alt}
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />
@@ -320,8 +333,7 @@ export default function Home() {
             </div>
 
             <p className="reveal mt-10 text-center text-sm" style={{ color: "var(--muted-foreground)" }}>
-              Svakog prosinca — tradicionalni dani bakalara, uz blagdansku
-              atmosferu na terasi uz more.
+              Cijeli jelovnik dostupan je u restoranu — sve i za van.
             </p>
           </div>
         </section>
@@ -364,13 +376,13 @@ export default function Home() {
               ))}
             </div>
 
-            <blockquote
+            <p
               className="reveal mx-auto mt-16 max-w-2xl border-t border-b px-6 py-8 text-center font-display text-xl italic sm:text-2xl"
               style={{ borderColor: "var(--surface-line)", color: "var(--gold-bright)" }}
             >
-              &ldquo;Često organiziramo razne događaje, tombole i žive svirke —
-              kod nas se nikad ne dosadi.&rdquo;
-            </blockquote>
+              Za veće društvo i posebne prilike — javite se telefonom i dogovorimo
+              termin i meni.
+            </p>
           </div>
         </section>
 
@@ -391,12 +403,12 @@ export default function Home() {
                 <div
                   key={g.alt}
                   className={`reveal-scale overflow-hidden border-2 ${
-                    i === 1 ? "aspect-[4/5] md:aspect-[4/5]" : "aspect-[4/5]"
+                    i === 1 ? "aspect-[16/10]" : "aspect-[4/5]"
                   }`}
                   style={{ borderColor: "var(--gold)" }}
                 >
                   <img
-                    src={img(g.src, i === 1 ? 900 : 640)}
+                    src={img(g.src)}
                     alt={g.alt}
                     className="h-full w-full object-cover"
                     loading="lazy"
@@ -424,7 +436,7 @@ export default function Home() {
                   08:00 – 24:00, cijele godine
                 </p>
                 <p className="mt-6 text-sm" style={{ color: "var(--muted-foreground)" }}>
-                  Parking na dohvat, grijana terasa preko zime.
+                  Parking na dohvat, natkrivena terasa i preko zime.
                 </p>
               </div>
 
@@ -434,6 +446,9 @@ export default function Home() {
                   Plava plaža
                   <br />
                   Vodice
+                </p>
+                <p className="text-center text-sm" style={{ color: "var(--muted-foreground)" }}>
+                  Blata, 22211 Vodice
                 </p>
               </div>
 
@@ -477,7 +492,7 @@ export default function Home() {
             >
               <iframe
                 title="Lokacija restorana Šarm — Plava plaža, Vodice"
-                src="https://maps.google.com/maps?q=Plava+plaza+Vodice+Croatia&output=embed"
+                src="https://maps.google.com/maps?q=Restoran+%C5%A0arm%2C+Blata%2C+22211+Vodice&output=embed"
                 className="h-72 w-full grayscale invert-[0.92] contrast-[1.1]"
                 loading="lazy"
               />
