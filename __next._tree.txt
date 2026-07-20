@@ -1,0 +1,6 @@
+:HL["/restoran-sarm-v5/_next/static/chunks/0-5f8_fpqw067.css","style"]
+:HL["/restoran-sarm-v5/_next/static/media/4917c4fe274b6773-s.p.0brp6yyop-3q2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/restoran-sarm-v5/_next/static/media/81cef6a21128489e-s.p.2csanl8cs02r-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/restoran-sarm-v5/_next/static/media/cc014fcb166cf364-s.p.2cu9iw-l3ih8o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/restoran-sarm-v5/img/sarm-terasa-plaza.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"9MMWtGrKKdhWEk2VHgAIR"}
